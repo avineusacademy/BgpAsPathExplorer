@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: .
+    container_name: bgp_backend
+    ports:
+      - "8000:8000"
+    command: uvicorn backend.bgp_backend:app --host 0.0.0.0 --port 8000
+    networks:
+      - bgpnet
+
+  frontend:
+    build:
+      context: .
+    container_name: bgp_frontend
+    depends_on:
+      - backend
+    ports:
+      - "8501:8501"
+    command: streamlit run frontend/streamlit_app.py --server.port 8501 --server.address 0.0.0.0
+    networks:
+      - bgpnet
+
+  ris_test:
+    build:
+      context: ./test_ris
+      dockerfile: Dockerfile.test
+    container_name: ris_test
+    restart: "no"
+    networks:
+      - bgpnet
+
+networks:
+  bgpnet:

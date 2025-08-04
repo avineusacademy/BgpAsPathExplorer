@@ -1,0 +1,25 @@
+docker-compose up --build
+
+or
+
+docker-compose build
+docker-compose up
+
+
+docker-compose up --build ris_test
+
+docker-compose up --build backend frontend
+
+
+    "1.1.1.0/24",       # Cloudflare
+    "8.8.8.0/24",       # Google DNS
+    "9.9.9.0/24",       # Quad9
+    "208.67.222.0/24",  # OpenDNS
+    "4.2.2.0/24",       # Level 3 Communications DNS
+
+
+    Prefix	Description
+54.240.0.0/12	Amazon AWS public services
+52.95.0.0/16	AWS Elastic Load Balancer
+13.248.0.0/16	Amazon CloudFront
+205.251.192.0/19	Amazon AWS services

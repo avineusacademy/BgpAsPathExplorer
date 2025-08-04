@@ -1,0 +1,7 @@
+FROM python:3.11-slim
+
+RUN pip install --no-cache-dir websockets
+
+COPY test_ripe_ris.py /test_ripe_ris.py
+
+CMD ["python", "/test_ripe_ris.py"]
